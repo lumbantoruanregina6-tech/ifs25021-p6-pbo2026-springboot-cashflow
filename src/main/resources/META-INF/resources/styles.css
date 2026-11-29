@@ -1,0 +1,10 @@
+/* Hover pointer */
+vaadin-button, vaadin-menu-bar-item, vaadin-context-menu-item, vaadin-tab,
+vaadin-drawer-toggle, vaadin-upload-button, a, vaadin-grid-sorter { cursor: pointer; }
+vaadin-button[disabled] { cursor: not-allowed; }
+
+/* Dialog modal: header primer, footer abu-abu, tombol di kanan */
+vaadin-dialog-overlay::part(header) { background: #2563EB; color: #fff; }
+vaadin-dialog-overlay::part(footer) {
+  background: #F3F4F6; border-top: 1px solid #E5E7EB; justify-content: flex-end;
+}
