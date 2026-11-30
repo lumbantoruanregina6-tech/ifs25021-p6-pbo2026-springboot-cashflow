@@ -1,3 +1,5 @@
+package org.delcom.ifs25021springbootcashflow.framework.view;
+
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H1;
