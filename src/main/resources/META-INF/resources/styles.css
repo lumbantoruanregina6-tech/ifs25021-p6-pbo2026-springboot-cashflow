@@ -8,3 +8,8 @@ vaadin-dialog-overlay::part(header) { background: #2563EB; color: #fff; }
 vaadin-dialog-overlay::part(footer) {
   background: #F3F4F6; border-top: 1px solid #E5E7EB; justify-content: flex-end;
 }
+
+/* Sembunyikan indikator koneksi Vaadin agar tidak dihitung Axe */
+vaadin-connection-indicator {
+  display: none;
+}

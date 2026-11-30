@@ -26,6 +26,7 @@ import org.delcom.ifs25021springbootcashflow.usecase.AuthUseCase;
 @PageTitle("Masuk | Cashflow")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     private static final String FONT_SIZE = "font-size";
+    private static final String ARIA_LABEL = "aria-label";
     private final AuthUseCase auth;
     private final IUserRepository users;
     private final Input username = new Input();
@@ -43,9 +44,11 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         username.setId("login-username");
         username.setType("text");
         username.setPlaceholder("Username");
+        username.getElement().setAttribute(ARIA_LABEL, "Username");
         password.setId("login-password");
         password.setType("password");
         password.setPlaceholder("Password");
+        password.getElement().setAttribute(ARIA_LABEL, "Password");
         for (Input in : new Input[]{username, password}) {
             in.setValueChangeMode(ValueChangeMode.EAGER);
             in.getStyle().set("width", "100%").set("padding", "10px 12px").set("box-sizing", "border-box")
