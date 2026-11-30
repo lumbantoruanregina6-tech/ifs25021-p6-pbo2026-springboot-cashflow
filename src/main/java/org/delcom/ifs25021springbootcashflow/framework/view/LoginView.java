@@ -2,7 +2,7 @@ package org.delcom.ifs25021springbootcashflow.framework.view;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Input;
 import com.vaadin.flow.component.html.NativeButton;
 import com.vaadin.flow.component.html.Paragraph;
@@ -35,6 +35,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.auth = auth;
         this.users = users;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark utama untuk aksesibilitas
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
@@ -57,8 +58,8 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         submit.addClickListener(e -> doLogin());
         submit.addClickShortcut(Key.ENTER);
 
-        H2 title = new H2("Masuk ke Cashflow");
-        title.getStyle().set("margin", "0");
+        H1 title = new H1("Masuk ke Cashflow");
+        title.getStyle().set("margin", "0").set("font-size", "var(--lumo-font-size-xl)");
         VerticalLayout form = new VerticalLayout(title, new Paragraph("Catat pemasukan dan pengeluaranmu."),
                 username, password, submit,
                 new Span(new Span("Belum punya akun? "), new RouterLink("Daftar", RegisterView.class)));

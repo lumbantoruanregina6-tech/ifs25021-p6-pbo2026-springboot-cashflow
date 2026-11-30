@@ -3,7 +3,7 @@ package org.delcom.ifs25021springbootcashflow.framework.view;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -34,6 +34,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         this.auth = auth;
         this.users = users;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark utama untuk aksesibilitas
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
@@ -43,8 +44,8 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         for (var f : new com.vaadin.flow.component.textfield.TextFieldBase<?, ?>[]{fullName, username, password, confirm}) {
             f.setWidthFull();
         }
-        H2 title = new H2("Buat akun baru");
-        title.getStyle().set("margin", "0");
+        H1 title = new H1("Buat akun baru");
+        title.getStyle().set("margin", "0").set("font-size", "var(--lumo-font-size-xl)");
         VerticalLayout form = new VerticalLayout(title, fullName, username, password, confirm, submit,
                 new Span(new Span("Sudah punya akun? "), new RouterLink("Masuk", LoginView.class)));
         form.setWidth("380px");
