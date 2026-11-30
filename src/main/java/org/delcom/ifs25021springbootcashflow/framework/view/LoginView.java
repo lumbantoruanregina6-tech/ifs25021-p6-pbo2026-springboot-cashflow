@@ -25,6 +25,7 @@ import org.delcom.ifs25021springbootcashflow.usecase.AuthUseCase;
 @Route("login")
 @PageTitle("Masuk | Cashflow")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
+    private static final String FONT_SIZE = "font-size";
     private final AuthUseCase auth;
     private final IUserRepository users;
     private final Input username = new Input();
@@ -49,17 +50,17 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
             in.setValueChangeMode(ValueChangeMode.EAGER);
             in.getStyle().set("width", "100%").set("padding", "10px 12px").set("box-sizing", "border-box")
                     .set("border", "1px solid var(--lumo-contrast-30pct)")
-                    .set("border-radius", "var(--lumo-border-radius-m)").set("font-size", "1rem");
+                    .set("border-radius", "var(--lumo-border-radius-m)").set(FONT_SIZE, "1rem");
         }
         submit.setId("login-submit");
         submit.getStyle().set("width", "100%").set("padding", "10px 12px").set("cursor", "pointer")
                 .set("border", "none").set("border-radius", "var(--lumo-border-radius-m)")
-                .set("background", "#2563EB").set("color", "#fff").set("font-size", "1rem");
+                .set("background", "#2563EB").set("color", "#fff").set(FONT_SIZE, "1rem");
         submit.addClickListener(e -> doLogin());
         submit.addClickShortcut(Key.ENTER);
 
         H1 title = new H1("Masuk ke Cashflow");
-        title.getStyle().set("margin", "0").set("font-size", "var(--lumo-font-size-xl)");
+        title.getStyle().set("margin", "0").set(FONT_SIZE, "var(--lumo-font-size-xl)");
         VerticalLayout form = new VerticalLayout(title, new Paragraph("Catat pemasukan dan pengeluaranmu."),
                 username, password, submit,
                 new Span(new Span("Belum punya akun? "), new RouterLink("Daftar", RegisterView.class)));
