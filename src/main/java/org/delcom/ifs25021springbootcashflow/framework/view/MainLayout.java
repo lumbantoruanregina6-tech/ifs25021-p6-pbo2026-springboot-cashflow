@@ -1,5 +1,6 @@
 package org.delcom.ifs25021springbootcashflow.framework.view;
 
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -21,6 +22,8 @@ import org.delcom.ifs25021springbootcashflow.framework.auth.AuthSession;
 
 /** Layout aplikasi: sidebar, menu avatar (Profil / Keluar), dan guard login global. */
 public class MainLayout extends AppLayout implements BeforeEnterObserver {
+    private static final String ATTR_ROLE = "role";
+
     private final IUserRepository users;
     private final FileStorage storage;
     private boolean built;
@@ -28,6 +31,15 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     public MainLayout(IUserRepository users, FileStorage storage) {
         this.users = users;
         this.storage = storage;
+    }
+
+    /** Menandai konten halaman sebagai landmark utama (main) untuk aksesibilitas. */
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        super.showRouterLayoutContent(content);
+        if (content != null) {
+            content.getElement().setAttribute(ATTR_ROLE, "main");
+        }
     }
 
     @Override
@@ -65,9 +77,12 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         header.setAlignItems(FlexComponent.Alignment.CENTER);
         header.expand(title);
         header.getStyle().set("padding", "0 var(--lumo-space-m)");
+        header.getElement().setAttribute(ATTR_ROLE, "banner");
         addToNavbar(header);
 
         SideNav nav = new SideNav();
+        nav.getElement().setAttribute(ATTR_ROLE, "navigation");
+        nav.getElement().setAttribute("aria-label", "Menu utama");
         nav.addItem(new SideNavItem("Transaksi", FinanceView.class, VaadinIcon.WALLET.create()));
         nav.addItem(new SideNavItem("Profil", ProfileView.class, VaadinIcon.USER.create()));
         if (user.isAdmin()) {

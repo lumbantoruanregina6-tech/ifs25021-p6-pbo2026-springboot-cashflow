@@ -20,6 +20,7 @@ public class RegisterView extends VerticalLayout {
 
     public RegisterView() {
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
