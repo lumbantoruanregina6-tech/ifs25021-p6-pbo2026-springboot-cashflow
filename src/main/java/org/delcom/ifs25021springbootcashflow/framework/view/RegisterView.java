@@ -16,21 +16,23 @@ import com.vaadin.flow.router.RouterLink;
 @PageTitle("Register")
 public class RegisterView extends VerticalLayout {
 
+    private static final String FIELD_WIDTH = "320px";
+
     public RegisterView() {
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
         TextField username = new TextField("Username");
-        username.setWidth("320px");
+        username.setWidth(FIELD_WIDTH);
         username.setRequired(true);
 
         PasswordField password = new PasswordField("Password");
-        password.setWidth("320px");
+        password.setWidth(FIELD_WIDTH);
         password.setRequired(true);
 
         PasswordField confirm = new PasswordField("Konfirmasi Password");
-        confirm.setWidth("320px");
+        confirm.setWidth(FIELD_WIDTH);
         confirm.setRequired(true);
 
         Button submit = new Button("Daftar", e -> {
@@ -41,7 +43,7 @@ public class RegisterView extends VerticalLayout {
             Notification.show("Fitur pendaftaran belum diaktifkan");
         });
         submit.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        submit.setWidth("320px");
+        submit.setWidth(FIELD_WIDTH);
 
         RouterLink loginLink = new RouterLink("Sudah punya akun? Masuk", LoginView.class);
 
