@@ -45,6 +45,8 @@ import java.util.concurrent.atomic.AtomicReference;
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Transaksi | Cashflow")
 public class FinanceView extends VerticalLayout {
+    private static final String FONT_SIZE = "font-size";
+    private static final String KETERANGAN = "Keterangan";
     private final FinanceUseCase finance;
     private final FinanceAiUseCase financeAi;
     private final FinancePresenter presenter;
@@ -89,12 +91,14 @@ public class FinanceView extends VerticalLayout {
 
         typeFilter.setItems(TransactionTypeFilter.values());
         typeFilter.setItemLabelGenerator(TransactionTypeFilter::label);
+        typeFilter.setLabel("Tipe");
         typeFilter.setValue(TransactionTypeFilter.ALL);
         typeFilter.setAllowCustomValue(false);
         typeFilter.addValueChangeListener(e -> refresh());
 
         sort.setItems(SortOption.values());
         sort.setItemLabelGenerator(SortOption::label);
+        sort.setLabel("Urutkan");
         sort.setValue(SortOption.NEWEST_FIRST);
         sort.setAllowCustomValue(false);
         sort.addValueChangeListener(e -> refresh());
@@ -119,8 +123,8 @@ public class FinanceView extends VerticalLayout {
 
     private PageCard summaryCard(String title, Span value) {
         Span label = new Span(title);
-        label.getStyle().set("color", "var(--lumo-secondary-text-color)").set("font-size", "var(--lumo-font-size-s)");
-        value.getStyle().set("font-size", "var(--lumo-font-size-xl)").set("font-weight", "600");
+        label.getStyle().set("color", "var(--lumo-secondary-text-color)").set(FONT_SIZE, "var(--lumo-font-size-s)");
+        value.getStyle().set(FONT_SIZE, "var(--lumo-font-size-xl)").set("font-weight", "600");
         Div box = new Div(label, new Div(value));
         PageCard card = new PageCard(null, box);
         card.getStyle().set("flex", "1 1 200px");
@@ -129,7 +133,7 @@ public class FinanceView extends VerticalLayout {
 
     private void configureGrid() {
         grid.addColumn(Transaction::getId).setHeader("ID").setSortable(true).setFlexGrow(0).setWidth("90px");
-        grid.addColumn(Transaction::getDescription).setHeader("Keterangan").setSortable(true).setFlexGrow(2);
+        grid.addColumn(Transaction::getDescription).setHeader(KETERANGAN).setSortable(true).setFlexGrow(2);
         grid.addColumn(t -> presenter.formatMoney(t.getAmount())).setHeader("Jumlah")
                 .setComparator(Comparator.comparingLong(Transaction::getAmount)).setFlexGrow(1);
         grid.addComponentColumn(this::typeBadge).setHeader("Tipe")
@@ -191,14 +195,14 @@ public class FinanceView extends VerticalLayout {
         dialog.setHeaderTitle(type == TransactionType.INCOME ? "Tambah Pemasukan" : "Tambah Pengeluaran");
         dialog.setWidth("min(92vw, 460px)");
 
-        TextField description = new TextField("Keterangan");
+        TextField description = new TextField(KETERANGAN);
         description.setWidthFull();
         TextField amount = new TextField("Jumlah (Rp)");
         amount.setWidthFull();
         amount.setHelperText("Angka bulat tanpa titik/koma, mis. 150000");
         UploadField proof = new UploadField();
         Span proofLabel = new Span("Bukti transaksi (opsional, gambar maks. 5 MB)");
-        proofLabel.getStyle().set("font-size", "var(--lumo-font-size-s)");
+        proofLabel.getStyle().set(FONT_SIZE, "var(--lumo-font-size-s)");
         dialog.add(new VerticalLayout(description, amount, proofLabel, proof.component()));
 
         Button cancel = new Button("Batal", e -> dialog.close());
@@ -259,7 +263,7 @@ public class FinanceView extends VerticalLayout {
         hint.getStyle().set("margin", "0").set("color", "var(--lumo-secondary-text-color)");
 
         Grid<AiGeneratedTransaction> preview = new Grid<>(AiGeneratedTransaction.class, false);
-        preview.addColumn(AiGeneratedTransaction::description).setHeader("Keterangan").setFlexGrow(2);
+        preview.addColumn(AiGeneratedTransaction::description).setHeader(KETERANGAN).setFlexGrow(2);
         preview.addColumn(i -> presenter.formatMoney(i.amount())).setHeader("Jumlah");
         preview.addColumn(i -> i.type().label()).setHeader("Tipe");
         preview.setAllRowsVisible(true);
