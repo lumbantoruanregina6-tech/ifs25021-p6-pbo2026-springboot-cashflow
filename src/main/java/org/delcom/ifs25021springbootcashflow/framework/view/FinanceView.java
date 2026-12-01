@@ -45,6 +45,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Transaksi | Cashflow")
 public class FinanceView extends VerticalLayout {
+    private static final String COLOR = "color";
     private static final String FONT_SIZE = "font-size";
     private static final String KETERANGAN = "Keterangan";
     private final FinanceUseCase finance;
@@ -123,7 +124,7 @@ public class FinanceView extends VerticalLayout {
 
     private PageCard summaryCard(String title, Span value) {
         Span label = new Span(title);
-        label.getStyle().set("color", "var(--lumo-secondary-text-color)").set(FONT_SIZE, "var(--lumo-font-size-s)");
+        label.getStyle().set(COLOR, "var(--lumo-secondary-text-color)").set(FONT_SIZE, "var(--lumo-font-size-s)");
         value.getStyle().set(FONT_SIZE, "var(--lumo-font-size-xl)").set("font-weight", "600");
         Div box = new Div(label, new Div(value));
         PageCard card = new PageCard(null, box);
@@ -153,7 +154,7 @@ public class FinanceView extends VerticalLayout {
     private Span typeBadge(Transaction t) {
         Span s = new Span(t.getType().label());
         boolean income = t.getType() == TransactionType.INCOME;
-        s.getStyle().set("color", income ? "var(--lumo-success-text-color)" : "var(--lumo-error-text-color)")
+        s.getStyle().set(COLOR, income ? "var(--lumo-success-text-color)" : "var(--lumo-error-text-color)")
                 .set("font-weight", "600");
         return s;
     }
@@ -260,7 +261,7 @@ public class FinanceView extends VerticalLayout {
         progress.setIndeterminate(true);
         progress.setVisible(false);
         Paragraph hint = new Paragraph("AI akan menyusun daftar transaksi. Periksa hasilnya sebelum disimpan.");
-        hint.getStyle().set("margin", "0").set("color", "var(--lumo-secondary-text-color)");
+        hint.getStyle().set("margin", "0").set(COLOR, "var(--lumo-secondary-text-color)");
 
         Grid<AiGeneratedTransaction> preview = new Grid<>(AiGeneratedTransaction.class, false);
         preview.addColumn(AiGeneratedTransaction::description).setHeader(KETERANGAN).setFlexGrow(2);
